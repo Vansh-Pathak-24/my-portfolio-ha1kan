@@ -28,7 +28,7 @@ const Hero = () => {
       id="top"
       className="relative flex min-h-[calc(100svh-var(--tabs-h)-env(safe-area-inset-bottom))] flex-col pt-14 md:min-h-[100svh]"
     >
-      <div className="frame relative isolate flex flex-1 flex-col justify-between overflow-hidden bg-white">
+      <div className="frame relative isolate flex flex-1 touch-pan-y touch-pinch-zoom flex-col justify-between overflow-hidden bg-white">
         <div className="hero-a container relative z-10 flex justify-start pt-6 text-black md:justify-end md:pt-8">
           <p
             className="fadeup max-w-[22rem] border-t-[3px] border-black pt-3 text-[clamp(1rem,1.4vw,1.35rem)] font-medium leading-[1.12] tracking-[-0.03em]"

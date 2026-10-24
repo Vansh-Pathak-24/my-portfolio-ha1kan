@@ -10,6 +10,12 @@ const Preloader = () => {
   useEffect(() => {
     lenis.stop()
     const c = { v: 0 }
+    const release = () => {
+      markLoaded()
+      lenis.start()
+      if (root.current) root.current.style.display = 'none'
+    }
+    const failsafe = setTimeout(release, 6000)
     const ctx = gsap.context(() => {
       gsap
         .timeline()
@@ -26,12 +32,13 @@ const Preloader = () => {
           delay: 0.1,
           onStart: markLoaded,
           onComplete: () => {
-            lenis.start()
-            root.current.style.display = 'none'
+            clearTimeout(failsafe)
+            release()
           },
         })
     }, root)
     return () => {
+      clearTimeout(failsafe)
       ctx.revert()
       lenis.start()
     }
