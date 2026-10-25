@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef } from 'react'
+import { Fragment, useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { site } from '../lib/site'
@@ -40,22 +40,21 @@ const About = () => {
           <span className="absolute -left-[3px] -top-[3px] bg-black px-3 py-2 font-mono text-[13px] font-bold uppercase italic leading-none text-white">
             About
           </span>
-          <p ref={copy} className="text-[clamp(2.1rem,6vw,6.5rem)] font-semibold leading-[1] tracking-[-0.065em]">
+          <p
+            ref={copy}
+            className="text-[clamp(2.1rem,6vw,6.5rem)] font-semibold leading-[1] tracking-[-0.065em] [word-spacing:0.035em]"
+          >
             {text
               .trim()
               .split(' ')
-              .map((w, i) => {
+              .map((w, i, all) => {
                 const key = w.toLowerCase().replace(/[^a-z0-9]/g, '')
                 const mark = highlight.includes(key)
                 return (
-                  <span
-                    key={i}
-                    className={`word mr-[0.22em] inline-block opacity-[0.2] ${
-                      mark ? 'bg-black px-[0.12em] text-white' : ''
-                    }`}
-                  >
-                    {w}
-                  </span>
+                  <Fragment key={i}>
+                    <span className={`word opacity-[0.2] ${mark ? 'bg-black px-[0.12em] text-white' : ''}`}>{w}</span>
+                    {i < all.length - 1 && ' '}
+                  </Fragment>
                 )
               })}
           </p>
