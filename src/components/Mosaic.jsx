@@ -8,13 +8,15 @@ const Mosaic = () => {
   const ref = useRef(null)
 
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const canvas = ref.current
     const wrap = canvas.parentElement
     const parent = wrap.parentElement
     const ctx = canvas.getContext('2d')
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     const coarse = matchMedia('(pointer: coarse)').matches
     const reach = coarse ? 2 : 1
+    const falloff = coarse ? [1, 0.72, 0.42] : [1, 0.92, 0.66]
+    const lift = 36
     const ptr = { x: 0, y: 0, in: false }
     const last = { x: -1, y: -1 }
     let cell = 16
@@ -68,7 +70,7 @@ const Mosaic = () => {
       for (let y = cy - span; y <= cy + span; y++) {
         for (let x = cx - span; x <= cx + span; x++) {
           const edge = Math.max(Math.abs(x - cx), Math.abs(y - cy))
-          light(x, y, edge === 0 ? 1 : edge === 1 ? 0.92 : 0.66)
+          light(x, y, falloff[Math.min(edge, 2)])
         }
       }
     }
@@ -129,12 +131,12 @@ const Mosaic = () => {
       touch.x = t.clientX
       touch.y = t.clientY
       touch.moved = false
-      aim(t.clientX, t.clientY)
+      aim(t.clientX, t.clientY - lift)
     }
     const touchMove = (e) => {
       const t = e.touches[0]
       if (Math.hypot(t.clientX - touch.x, t.clientY - touch.y) > 10) touch.moved = true
-      aim(t.clientX, t.clientY)
+      aim(t.clientX, t.clientY - lift)
     }
     const touchEnd = () => {
       if (!touch.moved) hit(touch.x, touch.y)
@@ -143,8 +145,10 @@ const Mosaic = () => {
     const intro = () => splat(Math.floor(cols * 0.72), Math.floor(rows * 0.42), 1.4)
     let t1
     const onLoaded = () => (t1 = setTimeout(intro, 500))
-    if (window.__loaded) t1 = setTimeout(intro, 300)
-    else window.addEventListener('loaded', onLoaded, { once: true })
+    if (!calm) {
+      if (window.__loaded) t1 = setTimeout(intro, 300)
+      else window.addEventListener('loaded', onLoaded, { once: true })
+    }
 
     const tick = (_t, raw) => {
       if (!visible) return
@@ -157,17 +161,18 @@ const Mosaic = () => {
       if (ptr.in) {
         const r = canvas.getBoundingClientRect()
         at = [(ptr.x - r.left) / cell, (ptr.y - r.top) / cell]
-      } else if (coarse) {
+      } else if (coarse && !calm) {
         nextBurst -= dt
         if (nextBurst <= 0) {
           nextBurst = rnd(2500, 4500)
           burst = 2200
-          amb += 1.7
+          amb = rnd(0, 6.28)
+          last.x = -1
         }
         if (burst > 0) {
           burst -= dt
-          amb += dt / 1000
-          at = [cols * (0.5 + 0.4 * Math.sin(amb * 0.8)), rows * (0.55 + 0.3 * Math.sin(amb * 1.3 + 1))]
+          amb += (dt / 1000) * 0.8
+          at = [cols * (0.5 + 0.38 * Math.sin(amb * 0.9)), rows * (0.5 + 0.3 * Math.sin(amb * 1.45 + 1.3))]
         }
       }
       if (at) drag(Math.floor(at[0]), Math.floor(at[1]))
