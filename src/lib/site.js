@@ -2,7 +2,7 @@ export const site = {
   name: 'ha1kan',
   title: 'ha1kan',
 
-  email: 'ha1kan.dev@gmail.com',
+  email: 'hello@ha1kan.dev',
   socials: [
     { label: 'Behance', href: 'https://www.behance.net/ha1kan' },
     { label: 'Dribbble', href: 'https://dribbble.com/ha1kan' },
