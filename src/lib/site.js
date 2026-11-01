@@ -32,6 +32,7 @@ export const site = {
     label: 'My Work',
     items: [
       {
+        slug: '4rthgrade',
         title: '4rthgrade Portfolio',
         meta: 'Portfolio / Web',
         year: '2026',
@@ -40,6 +41,7 @@ export const site = {
         href: 'https://4rthgrade.com',
       },
       {
+        slug: 'macbook',
         title: 'MacBook Product Page',
         meta: 'Concept · 3D web',
         year: '2026',

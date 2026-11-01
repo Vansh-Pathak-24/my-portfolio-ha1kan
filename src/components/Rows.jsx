@@ -6,6 +6,7 @@ import { calm } from '../lib/reveal'
 import { site } from '../lib/site'
 import TLink from './TLink'
 import Preview from './Preview'
+import WorkVideo from './WorkVideo'
 import { Arrow, Plus } from './Icons'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -215,7 +216,7 @@ const Rows = ({ items }) => {
                   }`}
                 >
                   <div data-inner className="min-h-0 overflow-hidden">
-                    <div className="container grid gap-8 pb-10 pt-6 md:grid-cols-[4rem_1fr_13rem_6rem] md:gap-4 md:pb-14 md:pt-8">
+                    <div className="container grid gap-8 pb-10 pt-6 md:grid-cols-[4rem_1fr_minmax(0,26rem)] md:gap-4 md:pb-14 md:pt-8">
                       <div className="hidden md:block" />
                       <div>
                         <p
@@ -228,16 +229,7 @@ const Rows = ({ items }) => {
                           {action}
                         </div>
                       </div>
-                      <ul
-                        className="rv grid grid-cols-2 gap-x-4 font-mono text-[13px] uppercase md:mt-1 md:block"
-                        style={{ '--i': 1 }}
-                      >
-                        {(it.skills || []).map((s) => (
-                          <li key={s} className="border-t border-black py-2 md:last:border-b">
-                            {s}
-                          </li>
-                        ))}
-                      </ul>
+                      <WorkVideo slug={it.slug} active={isOpen} />
                     </div>
                   </div>
                 </div>
