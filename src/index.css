@@ -133,6 +133,15 @@ html.has-cursor * {
 .fill-dark::before {
   background: #fff;
 }
+.fill.is-hot {
+  color: #fff;
+}
+.fill.is-hot::before {
+  transform: scaleY(1);
+}
+.fill-dark.is-hot {
+  color: #000;
+}
 @media (hover: hover) {
   .fill-dark:hover {
     color: #000;
