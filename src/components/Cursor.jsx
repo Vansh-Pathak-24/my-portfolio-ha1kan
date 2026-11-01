@@ -1,9 +1,9 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
-const LENS = 72
+const LENS = 44
 const INNER = LENS - 6
-const SCALE = 2
+const SCALE = 1.5
 const TEXT = [
   'color',
   'fontFamily',
@@ -75,6 +75,8 @@ const Cursor = () => {
       copy.removeAttribute('href')
       copy.querySelectorAll('[id]').forEach((n) => n.removeAttribute('id'))
       copy.style.margin = '0'
+      copy.style.width = '100%'
+      copy.style.height = '100%'
       holder.current.replaceChildren(copy)
       requestAnimationFrame(() => copy.classList.add('is-hot'))
       spin()
@@ -155,7 +157,8 @@ const Cursor = () => {
         <div
           ref={lens}
           aria-hidden="true"
-          className="absolute left-1/2 top-1/2 size-[66px] -translate-x-1/2 -translate-y-1/2 overflow-hidden opacity-0"
+          style={{ width: INNER, height: INNER }}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden opacity-0"
         >
           <div ref={holder} className="absolute left-0 top-0 origin-top-left" />
         </div>
