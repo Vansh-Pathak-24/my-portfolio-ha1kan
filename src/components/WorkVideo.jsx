@@ -46,38 +46,25 @@ const WorkVideo = ({ slug, active }) => {
       className="rv relative border-[3px] border-black bg-black shadow-[6px_6px_0_#000] md:mt-1"
       style={{ '--i': 1, aspectRatio: clip.ratio }}
     >
-      <span className="absolute -left-[3px] -top-[3px] z-10 bg-black px-3 py-2 font-mono text-[13px] font-bold uppercase italic leading-none text-white">
-        Preview
-      </span>
       {ready ? (
         armed && (
-          <>
-            <video
-              ref={video}
-              className="block size-full object-cover"
-              poster={clip.poster || undefined}
-              aria-label={clip.label}
-              preload="metadata"
-              muted
-              loop
-              playsInline
-              disablePictureInPicture
-            >
-              {clip.webm && <source src={clip.webm} type="video/webm" />}
-              {clip.mp4 && <source src={clip.mp4} type="video/mp4" />}
-            </video>
-            <button
-              type="button"
-              onClick={() => setPaused((p) => !p)}
-              aria-pressed={!paused}
-              className="absolute -bottom-[3px] -right-[3px] z-10 min-h-11 border-[3px] border-black bg-white px-4 font-mono text-[13px] font-bold uppercase leading-none text-black"
-            >
-              {paused ? 'Play' : 'Pause'}
-            </button>
-          </>
+          <video
+            ref={video}
+            className="block size-full object-cover"
+            poster={clip.poster || undefined}
+            aria-label={clip.label}
+            preload="metadata"
+            muted
+            loop
+            playsInline
+            disablePictureInPicture
+          >
+            {clip.webm && <source src={clip.webm} type="video/webm" />}
+            {clip.mp4 && <source src={clip.mp4} type="video/mp4" />}
+          </video>
         )
       ) : (
-        <div className="grid size-full place-items-center bg-white font-mono text-[13px] uppercase">Preview soon</div>
+        <div className="size-full bg-white" />
       )}
     </div>
   )

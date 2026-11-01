@@ -23,7 +23,7 @@ const Rows = ({ items }) => {
     const ctx = gsap.context(() => {
       gsap.utils.toArray('.row-title').forEach((el) => {
         const extras = el.closest('li').querySelectorAll('.row-fade')
-        gsap.set(el, { yPercent: 110 })
+        gsap.set(el, { yPercent: 135 })
         if (!calm()) gsap.set(extras, { opacity: 0, y: 14 })
         let shown = false
         const show = (instant) => {
@@ -122,7 +122,7 @@ const Rows = ({ items }) => {
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span className="block min-w-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3">
-                <span className="block overflow-hidden pb-[0.12em] pr-[0.12em]">
+                <span className="-mb-[0.13em] block overflow-hidden pb-[0.25em] pr-[0.12em]">
                   <span className="row-title block text-[clamp(1.75rem,5.6vw,6rem)] font-bold italic leading-[0.92] tracking-[-0.07em]">
                     {it.title}
                   </span>
