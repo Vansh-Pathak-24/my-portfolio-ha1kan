@@ -26,7 +26,7 @@ export const site = {
     highlight: ['ha1kan', 'design', 'code'],
   },
 
-  band: { words: ['Design', 'Build', 'Motion', 'WebGL'] },
+  band: { words: ['Design', 'Build', 'Design'] },
 
   work: {
     label: 'My Work',

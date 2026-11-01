@@ -9,15 +9,12 @@ const WorkVideo = ({ slug, active }) => {
   const box = useRef(null)
   const video = useRef(null)
   const [armed, setArmed] = useState(false)
-  const [paused, setPaused] = useState(false)
+  const [still] = useState(() => calm() || savingData())
   const [inView, setInView] = useState(true)
   const [hidden, setHidden] = useState(false)
   const ready = !!(clip && (clip.mp4 || clip.webm))
 
-  if (active && !armed) {
-    setArmed(true)
-    if (calm() || savingData()) setPaused(true)
-  }
+  if (active && !armed) setArmed(true)
 
   useEffect(() => {
     if (!armed || !ready) return
@@ -34,9 +31,16 @@ const WorkVideo = ({ slug, active }) => {
   useEffect(() => {
     const v = video.current
     if (!v) return
-    if (active && inView && !paused && !hidden) v.play().catch(() => setPaused(true))
-    else v.pause()
-  }, [armed, active, inView, paused, hidden])
+    if (!active || !inView || hidden || still) {
+      v.pause()
+      return
+    }
+    v.muted = true
+    v.play().catch((e) => {
+      if (e.name !== 'NotAllowedError') return
+      window.addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true })
+    })
+  }, [armed, active, inView, hidden, still])
 
   if (!clip) return null
 
@@ -53,7 +57,8 @@ const WorkVideo = ({ slug, active }) => {
             className="block size-full object-cover"
             poster={clip.poster || undefined}
             aria-label={clip.label}
-            preload="metadata"
+            preload="auto"
+            autoPlay={!still}
             muted
             loop
             playsInline
