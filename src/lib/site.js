@@ -32,10 +32,10 @@ export const site = {
     label: 'My Work',
     items: [
       {
-        title: '4RTHGRADE Portfolio',
+        title: '4rthgrade Portfolio',
         meta: 'Portfolio / Web',
         year: '2026',
-        desc: 'A portfolio for 4RTHGRADE, a VFX artist and motion editor. A layered logo that reacts to the cursor, scroll-triggered animation, smooth transitions and a custom media player for his edits.',
+        desc: 'A portfolio for 4rthgrade, a VFX artist and motion editor. A layered logo that reacts to the cursor, scroll-triggered animation, smooth transitions and a custom media player for his edits.',
         skills: ['React', 'GSAP', 'Lenis', 'Vidstack'],
         href: 'https://4rthgrade.com',
       },

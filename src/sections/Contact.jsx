@@ -49,7 +49,7 @@ const Contact = () => {
               href={s.href}
               target="_blank"
               rel="noreferrer"
-              className="fill fill-dark group flex flex-1 items-center justify-between gap-4 border-b-[3px] border-white px-5 py-4 text-[clamp(1.4rem,min(2.4vw,3.6vh),2.25rem)] font-bold italic leading-none tracking-[-0.05em] last:border-b-0 md:px-6 md:py-2.5"
+              className="fill fill-dark group flex flex-1 items-center justify-between gap-4 border-b-[3px] border-white px-5 py-4 text-[clamp(1.4rem,min(2.4vw,3.6vh),2.25rem)] font-bold leading-none tracking-[-0.05em] last:border-b-0 md:px-6 md:py-2.5"
             >
               {s.label}
               <Arrow />
@@ -62,7 +62,7 @@ const Contact = () => {
           className="wipe fill fill-dark group block border-[3px] border-white md:col-span-12"
         >
           <div className="flex items-center justify-between gap-6 px-5 py-6 md:gap-10 md:px-8 md:py-7">
-            <span className="min-w-0 text-[clamp(1.1rem,min(5.4vw,8vh),6rem)] font-bold italic leading-[0.9] tracking-[-0.07em]">
+            <span className="min-w-0 text-[clamp(1.1rem,min(5.4vw,8vh),6rem)] font-bold leading-[0.9] tracking-[-0.07em]">
               {site.email}
             </span>
             <span className="flex shrink-0 text-[clamp(1.25rem,3.4vw,3.25rem)]">
@@ -75,7 +75,7 @@ const Contact = () => {
           <div
             ref={mark}
             aria-label={site.name}
-            className="flex select-none overflow-hidden px-4 pt-4 text-[clamp(4.5rem,min(24vw,20vh),22rem)] font-semibold leading-[0.78] tracking-[-0.08em] md:px-8 md:pt-8"
+            className="flex select-none overflow-hidden px-4 pt-4 text-[clamp(4.5rem,min(24vw,20vh),22rem)] font-semibold leading-[0.78] tracking-[-0.03em] md:px-8 md:pt-8"
           >
             {site.name.split('').map((ch, i) => (
               <span key={i} className="letter inline-block">
