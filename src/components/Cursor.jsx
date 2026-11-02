@@ -119,7 +119,7 @@ const Cursor = () => {
       gsap.to(dot.current, {
         width: t ? LENS : 10,
         height: t ? LENS : 10,
-        borderColor: tone,
+        borderColor: t ? '#fff' : tone,
         backgroundColor: t ? 'rgba(0,0,0,0)' : tone,
         duration: 0.35,
         ease: 'expo.out',
