@@ -35,14 +35,14 @@ const About = () => {
       <div className="container py-16 md:py-32">
         <div
           ref={panel}
-          className="relative border-[3px] border-black bg-white px-5 pb-7 pt-11 shadow-[8px_8px_0_#000] md:px-10 md:pb-11 md:pt-14"
+          className="relative border-[3px] border-black bg-white px-5 pb-9 pt-14 shadow-block md:px-10 md:pb-14 md:pt-16"
         >
           <span className="absolute -left-[3px] -top-[3px] bg-black px-3 py-2 font-mono text-[13px] font-bold uppercase italic leading-none text-white">
             About
           </span>
           <p
             ref={copy}
-            className="text-[clamp(1.6rem,4.4vw,5rem)] font-semibold leading-[1] tracking-[-0.065em] [word-spacing:0.035em]"
+            className="text-[clamp(2.1rem,6vw,6.5rem)] font-semibold leading-[1] tracking-[-0.065em] [word-spacing:0.035em]"
           >
             {text
               .trim()

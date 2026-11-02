@@ -24,6 +24,11 @@ const backdrop = (el) => {
   return '#fff'
 }
 
+const dark = (c) => {
+  const [R, G, B] = c.match(/[\d.]+/g).map(Number)
+  return 0.299 * R + 0.587 * G + 0.114 * B < 110
+}
+
 const Cursor = () => {
   const pos = useRef(null)
   const dot = useRef(null)
@@ -39,6 +44,7 @@ const Cursor = () => {
     let shown = false
     let hot = null
     let lit = false
+    let ink = null
 
     const move = (e) => {
       if (!shown) {
@@ -105,15 +111,20 @@ const Cursor = () => {
     const apply = (target) => {
       last = target
       const t = target.closest?.('a,button') || null
-      if (t === hot) return
+      const tone = dark(backdrop(t ? t.parentElement : target)) ? '#fff' : '#000'
+      if (t === hot && tone === ink) return
+      const same = t === hot
       hot = t
+      ink = tone
       gsap.to(dot.current, {
         width: t ? LENS : 10,
         height: t ? LENS : 10,
-        backgroundColor: t ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,1)',
+        borderColor: tone,
+        backgroundColor: t ? 'rgba(0,0,0,0)' : tone,
         duration: 0.35,
         ease: 'expo.out',
       })
+      if (same) return
       if (t) arm(t)
       else disarm()
     }
@@ -152,7 +163,8 @@ const Cursor = () => {
     <div ref={pos} className="pointer-events-none fixed left-0 top-0 z-[300] opacity-0">
       <div
         ref={dot}
-        className="relative h-[10px] w-[10px] -translate-x-1/2 -translate-y-1/2 overflow-hidden border-[3px] border-black bg-black shadow-[0_0_0_2px_#fff]"
+        className="relative h-[10px] w-[10px] -translate-x-1/2 -translate-y-1/2 overflow-hidden border-[3px]"
+        style={{ borderColor: '#000', backgroundColor: '#000' }}
       >
         <div
           ref={lens}

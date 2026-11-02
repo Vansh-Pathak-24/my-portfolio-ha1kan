@@ -47,7 +47,7 @@ const WorkVideo = ({ slug, active }) => {
   return (
     <div
       ref={box}
-      className="rv relative border-[3px] border-black bg-black shadow-[6px_6px_0_#000] md:mt-1"
+      className="rv relative border-[3px] border-black bg-black shadow-block md:mt-1"
       style={{ '--i': 1, aspectRatio: clip.ratio }}
     >
       {ready ? (

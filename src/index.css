@@ -3,6 +3,8 @@
 @theme static {
   --font-sans: "Geist", sans-serif;
   --font-mono: "Geist", sans-serif;
+  --shadow-block: 6px 6px 0 #000;
+  --border-block: 3px;
 }
 
 @font-face {
@@ -55,6 +57,7 @@ html {
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 @layer base {
@@ -187,7 +190,7 @@ html.lenis body {
   gap: 0.75rem;
   height: 2.75rem;
   padding: 0 1.25rem;
-  border: 2px solid #000;
+  border: 3px solid #000;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 500;

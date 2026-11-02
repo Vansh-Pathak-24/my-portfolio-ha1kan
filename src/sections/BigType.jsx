@@ -42,8 +42,8 @@ const BigType = () => {
 
   return (
     <section ref={root} className="relative overflow-hidden border-y-[3px] border-black bg-white py-6 md:py-10">
-      <div className={`bt-a will-change-transform ${cls}`}>{row}</div>
-      <div className={`bt-b will-change-transform type-outline ${cls}`}>{row}</div>
+      <div className={`bt-a ${cls}`}>{row}</div>
+      <div className={`bt-b type-outline ${cls}`}>{row}</div>
     </section>
   )
 }

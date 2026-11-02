@@ -39,7 +39,7 @@ const Preview = ({ item, index, on }) => {
     <div
       ref={box}
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[120] hidden w-64 -rotate-2 border-[3px] border-black bg-white shadow-[6px_6px_0_#000] font-mono text-[13px] uppercase [@media(pointer:fine)]:block"
+      className="pointer-events-none fixed left-0 top-0 z-[120] hidden w-64 -rotate-2 border-[3px] border-black bg-white shadow-block font-mono text-[13px] uppercase [@media(pointer:fine)]:block"
       style={{ clipPath: 'inset(0px 0px 100% 0px)' }}
     >
       {item && (
@@ -53,7 +53,7 @@ const Preview = ({ item, index, on }) => {
           </div>
           <ul>
             {item.skills.map((s) => (
-              <li key={s} className="border-t border-black px-3 py-2 first:border-t-0">
+              <li key={s} className="border-t-[3px] border-black px-3 py-2 first:border-t-0">
                 {s}
               </li>
             ))}
