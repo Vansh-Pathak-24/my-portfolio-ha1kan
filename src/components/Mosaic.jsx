@@ -4,7 +4,7 @@ import gsap from 'gsap'
 const rnd = (a, b) => a + Math.random() * (b - a)
 const tier = (v) => (v > 0.75 ? 1 : v > 0.5 ? 0.75 : v > 0.25 ? 0.5 : 0.25)
 
-const Mosaic = () => {
+const Mosaic = ({ opening = true }) => {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -14,7 +14,7 @@ const Mosaic = () => {
     const ctx = canvas.getContext('2d')
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     const coarse = matchMedia('(pointer: coarse)').matches
-    const reach = coarse ? 2 : 1
+    const reach = 2
     const falloff = coarse ? [1, 0.72, 0.42] : [1, 0.92, 0.66]
     const lift = 36
     const ptr = { x: 0, y: 0, in: false }
@@ -145,7 +145,7 @@ const Mosaic = () => {
     const intro = () => splat(Math.floor(cols * 0.72), Math.floor(rows * 0.42), 1.4)
     let t1
     const onLoaded = () => (t1 = setTimeout(intro, 500))
-    if (!calm) {
+    if (!calm && opening) {
       if (window.__loaded) t1 = setTimeout(intro, 300)
       else window.addEventListener('loaded', onLoaded, { once: true })
     }
@@ -230,7 +230,7 @@ const Mosaic = () => {
       ro.disconnect()
       io.disconnect()
     }
-  }, [])
+  }, [opening])
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden mix-blend-difference">
