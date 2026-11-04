@@ -56,6 +56,7 @@ const Transition = () => {
       tl.to(cols, { yPercent: -101, duration: 0.8, ease: 'expo.inOut', stagger: 0.07 }, '<')
       tl.to(page, { y: 0, scale: 1, rotateX: 0, duration: 1.1, ease: 'expo.out' }, '<0.1')
     }
+    return () => delete window.__wipe
   }, [])
 
   return (

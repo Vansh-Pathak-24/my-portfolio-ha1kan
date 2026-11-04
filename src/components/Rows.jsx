@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { NAV_H, scrollToTarget } from '../lib/lenis'
@@ -19,12 +19,13 @@ const Rows = ({ items }) => {
   const [open, setOpen] = useState(-1)
   const [pv, setPv] = useState({ i: -1, on: false })
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const ctx = gsap.context(() => {
       gsap.utils.toArray('.row-title').forEach((el) => {
         const extras = el.closest('li').querySelectorAll('.row-fade')
         gsap.set(el, { yPercent: 150 })
-        if (!calm()) gsap.set(extras, { opacity: 0, y: 14 })
+        const still = calm()
+        if (!still) gsap.set(extras, { opacity: 0, y: 14 })
         let shown = false
         const show = (instant) => {
           if (shown) return
@@ -43,8 +44,8 @@ const Rows = ({ items }) => {
         ScrollTrigger.create({
           trigger: el,
           start: 'top 95%',
-          onEnter: () => show(),
-          onEnterBack: () => show(),
+          onEnter: () => show(still),
+          onEnterBack: () => show(still),
           onRefresh: (s) => s.progress === 1 && show(true),
         })
       })
@@ -203,7 +204,7 @@ const Rows = ({ items }) => {
               data-open={isOpen}
               className="border-b-[3px] border-black"
               onPointerEnter={(e) => it.skills && e.pointerType === 'mouse' && setPv({ i, on: true })}
-              onPointerLeave={() => setPv((p) => ({ ...p, on: false }))}
+              onPointerLeave={() => setPv((p) => (p.on ? { ...p, on: false } : p))}
             >
               {head}
               {expandable && (

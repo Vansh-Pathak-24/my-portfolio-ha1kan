@@ -36,10 +36,11 @@ const WorkVideo = ({ slug, active }) => {
       return
     }
     v.muted = true
+    const retry = () => v.play().catch(() => {})
     v.play().catch((e) => {
-      if (e.name !== 'NotAllowedError') return
-      window.addEventListener('pointerdown', () => v.play().catch(() => {}), { once: true })
+      if (e.name === 'NotAllowedError') window.addEventListener('pointerdown', retry, { once: true })
     })
+    return () => window.removeEventListener('pointerdown', retry)
   }, [armed, active, inView, hidden, still])
 
   if (!clip) return null

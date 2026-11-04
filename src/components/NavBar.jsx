@@ -14,6 +14,7 @@ const Navbar = () => {
   const first = useRef(true)
   const hiddenRef = useRef(false)
   const go = useGo()
+  const keys = useRef(null)
 
   const closeMenu = () => {
     setOpen(false)
@@ -75,7 +76,7 @@ const Navbar = () => {
   }, [])
 
   useEffect(() => {
-    const onKey = (e) => {
+    keys.current = (e) => {
       if (!window.__loaded || e.metaKey || e.ctrlKey || e.altKey) return
       if (e.target.closest?.('input,textarea')) return
       if (e.key === 'Escape') return closeMenu()
@@ -88,9 +89,13 @@ const Navbar = () => {
         setTimeout(() => go(l.to, l.label), wait)
       }
     }
+  })
+
+  useEffect(() => {
+    const onKey = (e) => keys.current(e)
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  })
+  }, [])
 
   return (
     <>
