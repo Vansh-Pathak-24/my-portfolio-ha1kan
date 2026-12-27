@@ -4,7 +4,7 @@ export const site = {
 
   email: 'hello@ha1kan.dev',
   socials: [
-    { label: 'Behance', href: 'https://www.behance.net/ha1kan' },
+    { label: 'GitHub', href: 'https://github.com/Vansh-Pathak-24' },
     { label: 'Dribbble', href: 'https://dribbble.com/ha1kan' },
     { label: 'Instagram', href: 'https://www.instagram.com/ha1kan.dev/' },
   ],
