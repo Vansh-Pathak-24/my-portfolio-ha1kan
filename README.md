@@ -4,6 +4,12 @@ Live at **[ha1kan.dev](https://ha1kan.dev)**
 
 This is my personal web developer portfolio. The main idea behind building it wasn't just putting links on a page — I wanted a playground to explore web design, typography, spacing, and motion, and see how much character I could give a simple black-and-white site.
 
+## Preview
+
+![ha1kan.dev hero and pixel ink trail](docs/hero-pixel-trail.gif)
+
+![ha1kan.dev marquee and scroll animations](docs/marquee-scroll.gif)
+
 ## What I focused on
 
 - **Design & typography:** High-contrast black-and-white layout, thick borders, hard shadows, and oversized Geist type so the visual hierarchy does most of the work.
